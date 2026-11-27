@@ -4,6 +4,22 @@ A Claude Code slash command that reorganizes your `CLAUDE.md` into an optimized 
 
 [한국어 README](README.ko.md)
 
+## Skill version (recommended)
+
+`skills/organize-claude-md/` is the current version, packaged as a Claude Code **skill**. It supersedes the single-file slash command below (`organize-claude-md.md`, kept for reference).
+
+- **Budget by characters, not lines** — single/sub `CLAUDE.md` 12,000 chars, monorepo root 15,000, one line 400. A file can pass a line limit while one line holds thousands of characters.
+- **Status lines are replaced, not appended** — the latest value plus a link; old values move to the detail doc or `CHANGELOG.md`.
+- **Incremental runs sync reference docs** — sentences made false by this batch are found by grepping the *reversed* decision keys and old wording, then fixed.
+- **Move, don't delete** — `scripts/measure.mjs --before` lists links and identifiers that existed only in the original, so you can check where each one went.
+- Runs inline in the main session (no fan-out); keeps CRLF/LF as found.
+
+```bash
+cp -r skills/organize-claude-md ~/.claude/skills/
+```
+
+Then ask Claude Code something like "organize CLAUDE.md" / "오늘 개발 사항 정리" or run `/organize-claude-md [full|main|references|scan|gap]`.
+
 ## Why
 
 `CLAUDE.md` is loaded into context at every session start. When it exceeds ~120 lines, the agent loses focus on key instructions and compliance drops. This command:

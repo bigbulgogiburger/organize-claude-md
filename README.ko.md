@@ -4,6 +4,22 @@
 
 `CLAUDE.md`를 **Lazy Loading 참조 구조** + **프레임워크 특화 템플릿** + **Mermaid 아키텍처 다이어그램**으로 자동 재구성하는 Claude Code 슬래시 커맨드입니다.
 
+## 스킬 버전 (권장)
+
+`skills/organize-claude-md/` 가 현재 버전이며 Claude Code **스킬**로 묶여 있습니다. 아래의 단일 파일 슬래시 명령(`organize-claude-md.md`)은 참고용으로 남겨 둡니다.
+
+- **크기는 줄 수가 아니라 글자 수로 잽니다** — 단일·sub `CLAUDE.md` 12,000자, monorepo 루트 15,000자, 한 줄 400자. 줄 수 상한은 한 줄에 수천 자가 쌓이는 비대화를 못 잡습니다.
+- **상태 줄은 덧붙이지 않고 교체합니다** — 최신값 + 링크만 두고, 옛 값은 상세 문서나 `CHANGELOG.md` 로 옮깁니다.
+- **증분 실행은 reference 문서를 동기화합니다** — 이번 배치로 틀린 말이 된 문장을, 뒤집힌 앞선 결정 번호와 옛 문구로 검색해 찾아 고칩니다.
+- **지우지 말고 옮깁니다** — `scripts/measure.mjs --before` 가 원본에만 있던 링크·식별자를 보여 주므로 각각 어디로 갔는지 확인할 수 있습니다.
+- 서브에이전트로 나누지 않고 메인 세션에서 직접 하며, 줄 끝(CRLF/LF)을 원본대로 둡니다.
+
+```bash
+cp -r skills/organize-claude-md ~/.claude/skills/
+```
+
+설치 뒤 "CLAUDE.md 정리", "오늘 개발 사항 정리" 처럼 말하거나 `/organize-claude-md [full|main|references|scan|gap]` 으로 부릅니다.
+
 ## 왜 필요한가
 
 `CLAUDE.md`는 매 세션 시작 시 전체가 컨텍스트에 로드됩니다. 120줄을 넘기면 에이전트가 핵심 지시를 놓치고 compliance가 떨어집니다. 이 커맨드는:
